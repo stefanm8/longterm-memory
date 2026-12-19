@@ -1,6 +1,8 @@
 # Long-term memory
 
-An [agent skill](SKILL.md) for keeping one short `MEMORY.md` across sessions. Working memory keeps what matters for as long as it matters. History keeps up to four days of work and two older weekly summaries.
+An [agent skill](SKILL.md) for keeping `MEMORY.md` to **one page, two at most**. Working memory preserves important facts and reusable steps. History keeps up to four days of work and two older weekly summaries.
+
+If the file still exceeds two pages after summarizing, move older details to `.agents/memory/WEEK-highlighttitle.md`. Use the ISO week of the work and a short, hyphenated title. Leave a one-line summary and a link in the relevant section.
 
 ## Example MEMORY.md
 
@@ -19,7 +21,7 @@ An [agent skill](SKILL.md) for keeping one short `MEMORY.md` across sessions. Wo
 - 2026-06-17 — Reproduced the export failure with a multiline field.
 - 2026-06-16 — Verified that scheduled exports run overnight.
 - 2026-06-15 — Added a regression test for empty exports.
-- 2026-06-08 to 2026-06-14 — Restored nightly exports and verified row counts.
+- 2026-06-08 to 2026-06-14 — Restored [nightly exports](.agents/memory/2026-W24-nightly-exports.md) and verified row counts.
 - 2026-06-01 to 2026-06-07 — Moved staging sign-in to team SSO.
 ```
 
