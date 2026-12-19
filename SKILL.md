@@ -3,7 +3,9 @@ name: longterm-memory
 description: Always use this skill for every task and follow-up in every session, even if the user does not mention memory. Read MEMORY.md before starting and keep it current as you work.
 ---
 
-Read `MEMORY.md` before each task. Keep both sections tidy as you go. Use short bullets, correct stale notes and merge duplicates.
+Read `MEMORY.md` before each task. When background agents are available, delegate memory upkeep to one agent and continue the user's request without waiting. Pass it new facts and outcomes as you go. Otherwise, update the file yourself.
+
+Keep both sections tidy. Use short bullets, correct stale notes and merge duplicates.
 
 ## Working memory
 
