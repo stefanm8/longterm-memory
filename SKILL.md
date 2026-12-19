@@ -1,9 +1,9 @@
 ---
 name: longterm-memory
-description: Use when reading, saving or summarizing project or agent memory in MEMORY.md.
+description: Always use this skill for every task and follow-up in every session, even if the user does not mention memory. Read MEMORY.md before starting and keep it current as you work.
 ---
 
-Read `MEMORY.md` before working. Keep both sections tidy as you go. Use short bullets, correct stale notes and merge duplicates.
+Read `MEMORY.md` before each task. Keep both sections tidy as you go. Use short bullets, correct stale notes and merge duplicates.
 
 ## Working memory
 
