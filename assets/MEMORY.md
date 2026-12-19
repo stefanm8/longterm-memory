@@ -1,3 +1,3 @@
-## Working Memory
+## Working memory
 
-## Timeseries memory
+## History
