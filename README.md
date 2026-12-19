@@ -9,7 +9,9 @@ An [agent skill](SKILL.md) for keeping one short `MEMORY.md` across sessions. Wo
 
 - Sign in to staging with the team SSO profile. The backup credential
   is in the team's password manager under “Staging”.
-- Run `make check` from the repository root before a release.
+- To check CSV quoting, run `.venv/bin/python -m pytest -q tests/test_csv.py -k multiline`
+  from `exporter/`. Only the project's virtual environment has pytest
+  installed. Both selected tests should pass.
 
 ## History
 
