@@ -2,6 +2,24 @@
 
 An [agent skill](SKILL.md) for keeping `MEMORY.md` to **one page, two at most**. Working memory preserves important facts and reusable steps. History keeps up to four days of work and two older weekly summaries.
 
+## Install for this project
+
+Run this from the project root with GitHub access to the repository.
+
+```sh
+npx -y skills add stefanm8/longterm-memory -a codex -y
+```
+
+This installs the skill in `.agents/skills/longterm-memory/` and updates `skills-lock.json`. It leaves global skills, `AGENTS.md` and existing memory untouched.
+
+Invoke `$longterm-memory` directly. To make it a standing instruction for every task, copy the [optional reminder](assets/AGENTS.fragment.md) into your project's `AGENTS.md` once. Codex reads project instructions at startup. The fragment has no effect on its own.
+
+## Keep memory local
+
+Before saving a note in a Git project, the agent runs [the exclusion helper](scripts/exclude-memory.sh). It adds missing rules for `/MEMORY.md`, `/memory.md`, `/.agents/memory/` and `/agents/memory/` to the repository's local `.git/info/exclude`. It preserves existing rules and leaves the shared `.gitignore` and Git index untouched.
+
+If Git already tracks a memory file or another rule overrides the exclusion, the agent reports the affected paths and continues the task without writing memory. On the first successful save, the agent can create `MEMORY.md` from the [starter file](assets/MEMORY.md).
+
 If the file still exceeds two pages after summarizing, move older details to `.agents/memory/WEEK-highlighttitle.md`. Use the ISO week of the work and a short, hyphenated title. Leave a one-line summary and a link in the relevant section.
 
 ## Example MEMORY.md
@@ -26,25 +44,3 @@ If the file still exceeds two pages after summarizing, move older details to `.a
 ```
 
 On June 19, add one entry for the day's work. June 15 moves into a new weekly summary. As more days from that week roll off, merge them into the same summary. June 1–7 drops out, but the sign-in instructions stay in Working memory.
-
-## Install
-
-```sh
-npx skills add stefanm8/longterm-memory
-```
-
-For a manual Codex installation with GitHub SSH access, run
-
-```sh
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-git clone git@github.com:stefanm8/longterm-memory.git "${CODEX_HOME:-$HOME/.codex}/skills/longterm-memory"
-```
-
-## Set up a workspace
-
-Ask your agent to use the [starter file](assets/MEMORY.md) and [memory rule](assets/AGENTS.fragment.md).
-
-```text
-Use $longterm-memory to set up MEMORY.md here and merge the memory
-rule into AGENTS.md. Preserve existing notes and instructions.
-```

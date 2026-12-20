@@ -3,17 +3,17 @@ name: longterm-memory
 description: Always use this skill for every task and follow-up in every session, even if the user does not mention memory. Read MEMORY.md before starting and keep it current as you work.
 ---
 
-Read `MEMORY.md` before each task. When background agents are available, delegate memory upkeep to one agent and continue the user's request without waiting. Pass it new facts and outcomes as you go. Otherwise, update the file yourself.
+Read `MEMORY.md` first. Delegate upkeep to one background agent when available. Pass it new findings while continuing the task. Otherwise, tidy memory yourself.
 
-Keep `MEMORY.md` to **one page, two at most**. Tidy both sections as you go. Use short bullets, merge duplicates and correct stale notes.
+Before saving memory in a Git project, run [the skill's exclusion script](scripts/exclude-memory.sh) with `sh` from the project root. It keeps `MEMORY.md` and `.agents/memory/` local via `.git/info/exclude`, including the variants `memory.md` and `agents/memory/`. If it fails, report why and continue the task without writing memory.
 
-If summaries still exceed two pages, save older details in `.agents/memory/WEEK-highlighttitle.md`, for example `.agents/memory/2026-W24-nightly-exports.md`. Replace those details with a one-line summary linking to the file. Keep essential facts, blockers and reusable steps in Working memory.
+Use [the template](assets/MEMORY.md) for a new `MEMORY.md`. Aim for **one page, two at most**. Use short bullets, merge duplicates and correct stale notes as you go.
+
+If summaries still exceed two pages, move older details to `.agents/memory/WEEK-highlighttitle.md` (e.g. `2026-W24-nightly-exports.md`). Leave a one-line summary with a link.
 
 ## Working memory
 
-Keep important facts, decisions and open blockers regardless of age.
-
-Save the reusable primitives that made a task succeed. Record the prerequisites, working directory, sign-in steps, credential location and exact commands or API calls needed to repeat it. Include any crucial workaround and the check that confirmed success.
+Keep lasting facts, decisions and open blockers. Save the primitives behind successful work, including prerequisites, working directory, sign-in steps, credential locations, exact commands or API calls, workarounds and verification checks.
 
 ## History
 
